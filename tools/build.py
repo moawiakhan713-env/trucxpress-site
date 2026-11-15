@@ -49,8 +49,16 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / 'content'
 SITE = 'https://trucxpress.com'
 OG = SITE + '/assets/img/og-image.jpg'
-V = '15'  # asset cache-busting version
+V = '16'  # asset cache-busting version
 TODAY = date.today().isoformat()
+
+# ---------------------------------------------------------------- site settings
+# Fill these in as the real details arrive, then run this script. Nothing
+# here is shown until it has a real value: no invented numbers on the site.
+RATE = None            # e.g. '7%'. The dispatch fee shown in the home hero and the fee calculator.
+REVIEWS = []           # e.g. [('Carrier name, city', 'What they said', 5)]. Shows the home reviews section.
+GOOGLE_REVIEWS_URL = ''  # link to the Google Business Profile reviews
+WHATSAPP = ('+1 (313) 459-3803', 'https://wa.me/13134593803')
 
 FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/moawia-khan713'
 
@@ -119,10 +127,10 @@ def slugify(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 
-def render_body(md):
+def render_body(md, lede=True):
     """Returns (lede_html, body_html, faqs, word_count)."""
     blocks = re.split(r'\n\s*\n', md.strip())
-    lede, out, faqs = None, [], []
+    lede, out, faqs = (None if lede else ''), [], []
     in_faq, words = False, 0
     q = None
     for b in blocks:
@@ -177,11 +185,14 @@ def render_body(md):
 
 
 # ------------------------------------------------------------------ shared markup
+NAV_ITEMS = [('services.html', 'Services'), ('truck-dispatch-pricing.html', 'Pricing'),
+             ('how-it-works.html', 'How It Works'), ('about-us.html', 'About'),
+             ('blog.html', 'Blog'), ('contact.html', 'Contact')]
+
+
 def nav(active):
-    items = [('index.html', 'Home'), ('services.html', 'Services'), ('about-us.html', 'About Us'),
-             ('index.html#faq', 'FAQ'), ('blog.html', 'Blogs'), ('contact.html', 'Contact Us')]
     act = ' class="active"'
-    links = '\n'.join(f'        <a href="{h}"{act if t == active else ""}>{t}</a>' for h, t in items)
+    links = '\n'.join(f'        <a href="{h}"{act if t == active else ""}>{t}</a>' for h, t in NAV_ITEMS)
     return f'''  <header class="nav">
     <div class="container nav-inner">
       <a class="logo" href="index.html" aria-label="TrucXpress home">
@@ -190,12 +201,22 @@ def nav(active):
       </a>
       <nav class="nav-links" aria-label="Main navigation">
 {links}
-        <a href="contact.html" class="btn btn-primary btn-sm" data-popup="hire">Work With Us</a>
+        <a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a>
       </nav>
-      <a href="contact.html" class="btn btn-primary btn-sm" data-popup="hire">Work With Us</a>
+      <a href="{WHATSAPP[1]}" class="nav-phone" target="_blank" rel="noopener">WhatsApp {WHATSAPP[0]}</a>
+      <a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a>
       <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     </div>
   </header>'''
+
+
+def nav_active(filename):
+    """Which menu item a file belongs under."""
+    if filename.startswith('blog'):
+        return 'Blog'
+    if filename.startswith('services'):
+        return 'Services'
+    return {h: t for h, t in NAV_ITEMS}.get(filename, '')
 
 
 def footer_columns(landings):
@@ -212,9 +233,10 @@ def footer_columns(landings):
 FOOTER_TAIL = '''        <div>
           <h4>Contact</h4>
           <div class="footer-links">
-            <a href="https://wa.me/13134593803" target="_blank" rel="noopener">+1 (313) 459-3803</a>
+            <a href="https://wa.me/13134593803" target="_blank" rel="noopener">WhatsApp +1 (313) 459-3803</a>
             <a href="mailto:info@trucxpress.com">info@trucxpress.com</a>
-            <a href="contact.html">Phoenix, AZ · Mansehra, PK</a>
+            <a href="contact.html">4539 N 22nd St, Ste R, Phoenix, AZ 85016</a>
+            <span>Mon – Fri · 9 am – 7 pm (Arizona time)</span>
           </div>
         </div>'''
 
@@ -261,7 +283,12 @@ def refresh_socials_and_schema():
             f.write_text(new, encoding='utf-8')
 
 
-def footer(landings):
+LEGAL_LINKS = [('privacy-policy.html', 'Privacy Policy'), ('terms.html', 'Terms of Use'),
+               ('text-messaging-terms.html', 'Call &amp; Text Terms'), ('accessibility.html', 'Accessibility')]
+
+
+def footer_block(landings):
+    legal = ''.join(f'<a href="{h}">{t}</a>' for h, t in LEGAL_LINKS)
     return f'''  <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -270,29 +297,35 @@ def footer(landings):
             <img class="logo-truck" src="assets/img/logo-truck.svg" alt="">
             <span class="logo-script">TrucXpress</span>
           </a>
-          <p>Where Logistics Meets Reliability. Commission-only freight dispatch backed by 24/7 tech &amp; support.</p>
+          <p>Commission-only truck dispatch for owner-operators and small fleets. You approve every load.</p>
           {socials_html()}
         </div>
         <div>
-          <h4>Menu</h4>
+          <h4>Company</h4>
           <div class="footer-links">
             <a href="index.html">Home</a>
-            <a href="services.html">Services</a>
-            <a href="about-us.html">About Us</a>
-            <a href="index.html#faq">FAQ</a>
-            <a href="blog.html">Blogs</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="truck-dispatch-pricing.html">Pricing</a>
+            <a href="about-us.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+            <a href="apply.html">Apply Now</a>
           </div>
         </div>
 {footer_columns(landings)}
 {FOOTER_TAIL}
       </div>
+      <p class="footer-note">TrucXpress LLC is a truck dispatch service. We act on behalf of the carriers we work for and book loads only with the carrier's approval. We are not a freight broker or a motor carrier, and we do not collect or hold freight payments.</p>
       <div class="footer-bottom">
         <span>Copyright © <span id="year">2026</span> TrucXpress LLC. All rights reserved.</span>
-        <span>Where Logistics Meets Reliability</span>
+        <span class="footer-legal">{legal}</span>
       </div>
     </div>
-  </footer>
+  </footer>'''
+
+
+def footer(landings):
+    return footer_block(landings) + f'''
 
   <button class="to-top" aria-label="Back to top">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
@@ -401,6 +434,8 @@ def build_page(p, by_slug, landings):
     lede, body, faqs, words = render_body(p['body'])
     url = f'{SITE}/{p["file"]}'
     is_post = p['type'] == 'post'
+    if p['type'] == 'page':
+        return build_plain_page(p, landings)
     crumb_name, crumb_url = ('Blog', 'blog.html') if is_post else ('Services', 'services.html')
     breadcrumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
@@ -455,7 +490,7 @@ def build_page(p, by_slug, landings):
         bottom_author = ''
 
     page = head(p['seo_title'], p['description'], url, 'article' if is_post else 'website', schemas)
-    page += nav('Blogs' if is_post else 'Services') + '\n\n'
+    page += nav(nav_active(p['file']) or ('Blog' if is_post else 'Services')) + '\n\n'
     page += f'''  <section class="section article-wrap">
     <div class="container">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="{crumb_url}">{crumb_name}</a><span>/</span><span aria-current="page">{inline(p["title"])}</span></nav>
@@ -483,7 +518,161 @@ def build_page(p, by_slug, landings):
     return words
 
 
+CONSENT = ('By sending this form you agree that TrucXpress may contact you by phone, text message or email '
+           'about your request. Message and data rates may apply. See our '
+           '<a href="text-messaging-terms.html">Call &amp; Text Terms</a> and <a href="privacy-policy.html">Privacy Policy</a>.')
+EQUIPMENT = ['Dry Van', 'Reefer', 'Flatbed', 'Step Deck', 'Power Only', 'Box Truck', 'Hotshot']
+
+
+def build_apply(landings):
+    """The carrier application: one page, three short parts, sent by send.php."""
+    title = 'Apply for Truck Dispatch | TrucXpress'
+    desc = 'Apply for TrucXpress dispatch in about two minutes. Tell us about your truck and lanes and a dispatcher will contact you. No setup fee, no contract.'
+    checks = ''.join(f'<label><input type="checkbox" name="equipment[]" value="{e}"><span>{e}</span></label>' for e in EQUIPMENT)
+    page = head(title, desc, f'{SITE}/apply.html', 'website', [])
+    page += nav('') + f'''
+
+  <section class="section article-wrap apply-wrap">
+    <div class="container apply-grid">
+      <div class="apply-intro">
+        <span class="eyebrow">Carrier application</span>
+        <h1>Apply in about two minutes</h1>
+        <p class="lede">Tell us about your operation. A dispatcher reviews every application and contacts you to go over lanes, rates and the next steps. Applying does not commit you to anything.</p>
+        <ul class="tick-list">
+          <li>No setup fee and no long-term contract</li>
+          <li>You approve every load before it is booked</li>
+          <li>New authorities are welcome</li>
+        </ul>
+        <div class="apply-next">
+          <h2>What happens next</h2>
+          <ol>
+            <li><strong>We review your application</strong> and contact you by phone, text or WhatsApp.</li>
+            <li><strong>You send your documents:</strong> operating authority, W-9 and certificate of insurance.</li>
+            <li><strong>We set you up with brokers</strong> and start sending loads for your approval.</li>
+          </ol>
+          <p>Prefer to talk first? <a href="{WHATSAPP[1]}" target="_blank" rel="noopener">WhatsApp {WHATSAPP[0]}</a> or email <a href="mailto:info@trucxpress.com">info@trucxpress.com</a>.</p>
+        </div>
+      </div>
+
+      <form class="card form no-tilt apply-form" data-form-title="Carrier application" novalidate>
+        <fieldset>
+          <legend><span>1</span> About you</legend>
+          <div class="form-row">
+            <div class="field"><label for="a-name">Full name</label><input id="a-name" name="full_name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="a-company">Company name</label><input id="a-company" name="company_name" type="text" autocomplete="organization"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="a-phone">Phone</label><input id="a-phone" name="phone" type="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field"><label for="a-contact">Best way to reach you</label>
+            <select id="a-contact" name="preferred_contact"><option>Phone call</option><option>Text message</option><option>WhatsApp</option><option>Email</option></select></div>
+        </fieldset>
+        <fieldset>
+          <legend><span>2</span> Your authority and trucks</legend>
+          <div class="form-row">
+            <div class="field"><label for="a-mc">MC number <em>(leave blank if not issued yet)</em></label><input id="a-mc" name="mc_number" type="text" inputmode="numeric"></div>
+            <div class="field"><label for="a-age">How long has your authority been active?</label>
+              <select id="a-age" name="authority_age"><option>Not active yet</option><option>Under 90 days</option><option>3 to 12 months</option><option>Over 1 year</option></select></div>
+          </div>
+          <div class="field"><span class="field-label">Equipment <em>(pick all that apply)</em></span><div class="check-chips">{checks}</div></div>
+          <div class="form-row">
+            <div class="field"><label for="a-trucks">Number of trucks</label>
+              <select id="a-trucks" name="trucks"><option>1</option><option>2 to 5</option><option>6 to 10</option><option>More than 10</option></select></div>
+            <div class="field"><label for="a-base">Home base <em>(city, state)</em></label><input id="a-base" name="home_base" type="text" placeholder="Phoenix, AZ"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>3</span> How you want to run</legend>
+          <div class="field"><label for="a-lanes">Preferred lanes or regions</label><input id="a-lanes" name="preferred_lanes" type="text" placeholder="Southwest, AZ to TX, anywhere but the Northeast…"></div>
+          <div class="form-row">
+            <div class="field"><label for="a-start">When do you want to start?</label>
+              <select id="a-start" name="start_date"><option>Right away</option><option>Within 2 weeks</option><option>Within a month</option><option>Just looking</option></select></div>
+            <div class="field"><label for="a-factor">Do you use a factoring company?</label>
+              <select id="a-factor" name="factoring"><option>Yes</option><option>No</option><option>Not yet, need advice</option></select></div>
+          </div>
+          <div class="field"><label for="a-notes">Anything else we should know?</label><textarea id="a-notes" name="notes"></textarea></div>
+        </fieldset>
+        <div class="tx-hp" aria-hidden="true"><label>Website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="btn btn-primary" style="justify-content:center">Send my application {ARROW}</button>
+        <p class="consent">{CONSENT}</p>
+      </form>
+    </div>
+  </section>
+
+'''
+    page += footer(landings)
+    (ROOT / 'apply.html').write_text(page, encoding='utf-8')
+
+
+def build_plain_page(p, landings):
+    """Legal and policy pages: title, updated date, text. No sales blocks."""
+    _lede, body, _faqs, words = render_body(p['body'], lede=False)
+    url = f'{SITE}/{p["file"]}'
+    page = head(p['seo_title'], p['description'], url, 'website', [])
+    page += nav('') + '\n\n'
+    page += f'''  <section class="section article-wrap">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">{inline(p["title"])}</span></nav>
+      <article class="article legal">
+        <h1>{inline(p["title"])}</h1>
+        <p class="legal-date">Last updated {nice_date(p.get("updated", p["date"]))}</p>
+        <div class="article-body">
+{body}
+        </div>
+      </article>
+    </div>
+  </section>
+
+'''
+    page += footer(landings)
+    (ROOT / p['file']).write_text(page, encoding='utf-8')
+    return words
+
+
 # ------------------------------------------------------------------ site-wide refresh
+def refresh_home():
+    """Home page slots that depend on the settings at the top of this file."""
+    f = ROOT / 'index.html'
+    s = f.read_text(encoding='utf-8')
+    def slot(name, text):
+        nonlocal s
+        s = re.sub(rf'<!-- {name} -->.*?<!-- /{name} -->', lambda m: f'<!-- {name} -->{text}<!-- /{name} -->', s, flags=re.S)
+    if RATE:
+        slot('RATE-LINE', f'{RATE} of the loads we book.')
+        slot('RATE-PARA', f'We charge {RATE} of the loads we book for you. Nothing else: the rate is in your dispatch agreement before you start.')
+    else:
+        slot('RATE-LINE', 'Commission only: a percentage of the loads we book.')
+        slot('RATE-PARA', 'Your exact percentage depends on your equipment and fleet size, and we give it to you in writing before you start.')
+    s = re.sub(r'id="fee-calc" data-rate="[^"]*"', f'id="fee-calc" data-rate="{(RATE or "").rstrip("%")}"', s)
+    reviews = ''
+    if REVIEWS:
+        cards = ''.join(
+            f'<figure class="card review no-tilt"><div class="stars" aria-label="{n} out of 5">{"★" * n}</div>'
+            f'<blockquote>{html.escape(text)}</blockquote><figcaption>{html.escape(who)}</figcaption></figure>'
+            for who, text, n in REVIEWS)
+        more = (f'<p class="reviews-more"><a href="{GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Read our reviews on Google →</a></p>'
+                if GOOGLE_REVIEWS_URL else '')
+        reviews = (f'\n  <section class="section" id="reviews" style="padding-top:20px">\n    <div class="container">\n'
+                   f'      <div class="section-head center reveal"><span class="eyebrow">Reviews</span><h2>What carriers say</h2></div>\n'
+                   f'      <div class="grid-3" data-stagger>{cards}</div>{more}\n    </div>\n  </section>\n  ')
+    slot('REVIEWS', reviews)
+    f.write_text(s, encoding='utf-8')
+
+
+def refresh_chrome(landings):
+    """Hand-written pages get the same menu and footer as the generated ones."""
+    nav_re = re.compile(r'  <header class="nav">.*?</header>', re.S)
+    foot_re = re.compile(r'  <footer class="footer">.*?</footer>', re.S)
+    for name in ('index.html', 'services.html', 'about-us.html', 'contact.html', 'blog.html'):
+        f = ROOT / name
+        s = f.read_text(encoding='utf-8')
+        s = nav_re.sub(lambda m: nav(nav_active(name)), s, count=1)
+        s = foot_re.sub(lambda m: footer_block(landings), s, count=1)
+        f.write_text(s, encoding='utf-8')
+
+
+
 def refresh_footers(landings):
     cols = footer_columns(landings)
     old_services = re.compile(r'        <div>\n          <h4>Services</h4>\n          <div class="footer-links">\n.*?\n          </div>\n        </div>', re.S)
@@ -583,7 +772,7 @@ def refresh_guides(landings):
 
 
 def refresh_sitemap():
-    prio = {'index.html': '1.0', 'services.html': '0.9', 'blog.html': '0.7', 'about-us.html': '0.6', 'contact.html': '0.6'}
+    prio = {'index.html': '1.0', 'services.html': '0.9', 'apply.html': '0.9', 'how-it-works.html': '0.8', 'privacy-policy.html': '0.3', 'terms.html': '0.3', 'text-messaging-terms.html': '0.3', 'accessibility.html': '0.3', 'blog.html': '0.7', 'about-us.html': '0.6', 'contact.html': '0.6'}
     rows = []
     for f in sorted(ROOT.glob('*.html')):
         loc = SITE + '/' if f.name == 'index.html' else f'{SITE}/{f.name}'
@@ -633,6 +822,9 @@ def main():
         print(f'  {p["file"]:52} {w:>5} words')
     refresh_blog(posts)
     refresh_guides(landings)
+    build_apply(landings)
+    refresh_home()
+    refresh_chrome(landings)
     refresh_footers(landings)
     refresh_socials_and_schema()
     n = refresh_sitemap()

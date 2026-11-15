@@ -12,6 +12,37 @@ site files to `public_html` on Hostinger.
 - `services-*.html` (`/services/flatbed`, `/services/reefer`, …) — one page per equipment type.
 - `about-us.html`, `contact.html`, `blog.html`, `blog-*.html`, and the guide pages.
 
+## Site settings (fill in as real details arrive)
+
+At the top of `tools/build.py`:
+
+- `RATE` — the dispatch fee, e.g. `'7%'`. Until it is set, the home page says
+  "a percentage of the loads we book" and the calculator starts at a neutral 7%.
+- `REVIEWS` and `GOOGLE_REVIEWS_URL` — real carrier reviews. The home reviews
+  section only appears when there is at least one.
+- `WHATSAPP` — the contact number shown in the menu and footer.
+
+Then run `python3 tools/build.py`. Nothing invented is ever shown.
+
+## Pages added in the Daylight redesign
+
+- `apply.html` (`/apply`) — carrier application, sent through `send.php`.
+- `how-it-works.html`, `privacy-policy.html`, `terms.html`,
+  `text-messaging-terms.html`, `accessibility.html` — text lives in `content/`.
+
+**Legal review needed.** The privacy policy, terms, call and text terms, the
+form consent line and the "dispatch service, not a freight broker" statement
+(footer, How It Works, Terms) are drafts written to match how the site and
+service are described. Have a US transportation attorney review them, and
+check that the statement matches how TrucXpress actually operates.
+
+## Theme
+
+Light "Daylight" tokens are on `:root` in `style.css`. Dark surfaces (menu
+bar, home hero, page headers, footer, call-to-action bands, popups) re-declare
+the same tokens in the `.on-dark, .nav, .hero, …` block, so components work on
+both without separate rules.
+
 ## What loads where
 
 | File | Used by | What it is |
@@ -19,8 +50,8 @@ site files to `public_html` on Hostinger.
 | `assets/css/style.css` | every page | all styles |
 | `assets/js/main.js` | every page | nav, scroll reveals, cards, load tracker, starts the home hero |
 | `assets/js/popup.js` | every page | request popups, contact form, email chooser |
-| `assets/js/route-map.js` | home, About | US route map, plain 2D canvas |
-| `assets/vendor/gsap*.js` | home only | pinned scroll for the hero |
+| `assets/js/route-map.js` | About | US route map, plain 2D canvas |
+| `assets/vendor/gsap*.js` | home, desktop only | pinned scroll for the hero, loaded by `main.js` |
 | `assets/js/hero.js` | home only | 3D hero. **Built file**: edit `src/hero.js`, then `npm install && npm run build` |
 | `assets/models/truck.glb`, `assets/vendor/draco/` | home only | truck model and its decoder |
 | `assets/img/hero-poster-*.webp` | home only | still of the hero's first frame, shown until the 3D is ready |
@@ -74,7 +105,7 @@ email app set up.
   it. Three camera layouts (wide, mid, tall) keep the whole truck in view; the
   breakpoints live in both `style.css` (posters) and `src/hero.js` (camera).
   If the opening shot changes, re-render the three posters.
-- Visitors with reduced motion or data saver get the poster only, no 3D download.
+- Phones, tablets, reduced-motion and data-saver visitors get the poster only: no 3D and no GSAP download. On desktop the pinned scroll runs a little over two screens.
 - The truck model is preloaded with the exact URL the loader uses (`?m=N`);
   keep the two in sync or it downloads twice.
 - Two variable fonts with metric-matched fallbacks (no layout shift on swap).

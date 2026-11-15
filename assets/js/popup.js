@@ -176,6 +176,7 @@
               <button type="submit" class="btn btn-primary">${esc(cfg.submit)}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </button>
+              <small class="tx-consent">By sending this you agree that TrucXpress may contact you by phone, text or email about your request. Message and data rates may apply. <a href="/text-messaging-terms">Terms</a> · <a href="/privacy-policy">Privacy</a></small>
               <small>Prefer to talk? WhatsApp <a href="https://wa.me/13134593803" target="_blank" rel="noopener">${PHONE}</a></small>
             </div>
           </form>
@@ -385,15 +386,18 @@
     open(t.dataset.popup, t);
   });
 
-  /* ---- inline contact forms use the same sender ---- */
-  document.querySelectorAll('#contact-form').forEach((form) => {
+  /* ---- page forms (contact form, carrier application) use the same sender ---- */
+  document.querySelectorAll('#contact-form, form[data-form-title]').forEach((form) => {
+    const title = form.dataset.formTitle || 'Contact form';
+    const loadedAt = Date.now();
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      openedAt = openedAt || Date.now() - 5000;
-      send(form, 'contact', 'Contact form', (mode, fields, title) => {
-        form.innerHTML = `<div class="tx-done" style="padding:20px 0">${doneHTML(mode, fields, title)}</div>`;
+      openedAt = loadedAt;
+      send(form, title === 'Contact form' ? 'contact' : 'application', title, (mode, fields, t) => {
+        form.innerHTML = `<div class="tx-done" style="padding:20px 0">${doneHTML(mode, fields, t)}</div>`;
         wireDone(form);
+        form.scrollIntoView({ block: 'center', behavior: 'smooth' });
       });
     });
   });
