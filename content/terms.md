@@ -3,6 +3,7 @@ slug: terms
 title: Terms of Use
 seo_title: Terms of Use | TrucXpress
 description: The terms that apply to using the trucxpress.com website.
+updated: 2026-12-26
 ---
 These terms apply to your use of trucxpress.com (the "site"), operated by TrucXpress LLC ("TrucXpress", "we", "us"). By using the site you agree to them. If you do not agree, please do not use the site.
 
@@ -55,4 +56,4 @@ We may update these terms. The date at the top shows the latest version. Continu
 
 ## Contact
 
-TrucXpress LLC, 4539 N 22nd St, Ste R, Phoenix, AZ 85016. Email: info@trucxpress.com.
+TrucXpress LLC, registered address: 4539 N 22nd St, Ste R, Phoenix, AZ 85016. Email: info@trucxpress.com.

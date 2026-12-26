@@ -9,8 +9,9 @@ date: 2026-07-06
 popup: quote
 cta_label: Get my dispatch rate
 cta_title: Pay only when your truck earns
-cta_text: Ask for a written quote. No setup fee, no subscription, no contract lock-in.
+cta_text: Ask for a written quote. No setup fee, no subscription, no long-term contract.
 related: truck-dispatch-pricing, blog-dispatch-percentage-vs-flat-fee, blog-how-much-do-truck-dispatchers-charge
+updated: 2026-12-26
 ---
 Starting a trucking company is expensive enough: authority, insurance, a truck note, fuel. When I started TrucXpress, the thing I heard most from new carriers was that they had paid a dispatch service before a single load was booked, and then sat empty anyway. Commission-only dispatching exists to fix exactly that.
 
@@ -50,7 +51,7 @@ Before you sign with any dispatch service, ask one question: "What happens if yo
 ## Frequently asked questions
 
 ### What percentage do commission dispatchers usually charge?
-Most charge somewhere between 5% and 10% of the load rate, depending on equipment and services included. TrucXpress quotes your exact percentage in writing.
+Most charge somewhere between 5% and 10% of the load rate, depending on equipment and services included. At TrucXpress the standard rate starts at 6% for your first 60 days, then 7%, depending on equipment and fleet size, and we confirm it in writing.
 
 ### Is commission-only dispatching good for one-truck owner-operators?
 Yes. It is often the best fit, because a single truck has the least cash cushion for fixed weekly fees in a slow week.

@@ -3,12 +3,13 @@ slug: privacy-policy
 title: Privacy Policy
 seo_title: Privacy Policy | TrucXpress
 description: How TrucXpress LLC collects, uses and protects the information you send through trucxpress.com.
+updated: 2026-12-26
 ---
 This policy explains what information TrucXpress LLC ("TrucXpress", "we", "us") collects through trucxpress.com, how we use it and the choices you have. It covers the website only. Information you give us as a client is also covered by your dispatch agreement.
 
 ## Who we are
 
-TrucXpress LLC, 4539 N 22nd St, Ste R, Phoenix, AZ 85016, United States. Email: info@trucxpress.com.
+TrucXpress LLC is an Arizona-registered company. Registered address: 4539 N 22nd St, Ste R, Phoenix, AZ 85016, United States. Email: info@trucxpress.com. Our team works remotely.
 
 ## Information we collect
 

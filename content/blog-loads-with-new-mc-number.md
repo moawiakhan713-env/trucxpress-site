@@ -12,6 +12,7 @@ cta_label: Start my carrier setup
 cta_title: New authority? We take you on day one.
 cta_text: We build your broker list, handle setup packets and book your first loads.
 related: dispatch-for-new-authority, blog-carrier-setup-packet, blog-verify-freight-broker
+updated: 2026-12-26
 ---
 Your authority is active, your insurance is paid, and the truck is ready. Then you call brokers and hear the same thing: "Call us back when you have 90 days." Every new carrier hits this wall. Here is how to get past it.
 
@@ -23,7 +24,7 @@ Brokers are responsible for the freight they hand over, and fraud has made them 
 
 1. **Target brokers that onboard new authorities.** They exist, but they are scattered. Ask directly, keep a list, and note each one's insurance requirements.
 2. **Use load boards with a filter mindset.** Large boards list thousands of loads. Many postings include notes on authority age. Call the ones without restrictions first.
-3. **Look at power only.** If you have a tractor, power only programs move preloaded trailers and some accept newer carriers. See our [power only guide](blog-power-only-trucking-explained.html).
+3. **Look at power only.** If you have a tractor, power only programs move preloaded trailers and some accept newer carriers. See our [power only guide](blog-power-only-trucking-explained.html). Running a straight truck instead? Our [box truck dispatch](services-box-truck.html) page covers how new MCs work with box truck brokers.
 4. **Talk to shippers directly.** Local manufacturers, distributors and building suppliers sometimes need a reliable truck and care more about service than authority age.
 5. **Work with a dispatcher who already has the list.** A dispatcher who works with new MCs every week saves you a month of cold calls.
 

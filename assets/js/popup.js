@@ -1,5 +1,5 @@
 /* ============================================================
-   TRUCXPRESS — request popup
+   TRUCXPRESS: request popup
    Any element with data-popup="<form key>" opens a dialog whose
    fields match that button's purpose. Submissions go to send.php
    (Hostinger), which emails info@trucxpress.com. If that fails the
@@ -81,7 +81,7 @@
     quote: {
       icon: 'dollar', eyebrow: 'Free quote', title: 'Get your dispatch rate',
       sub: 'We work on commission only. Share your setup and we will send the exact percentage for your truck.',
-      perks: ['No upfront fees', 'No contracts', 'Free quote'],
+      perks: ['No upfront fees', 'No long-term contract', 'Free quote'],
       submit: 'Get my quote',
       fields: [F.name, F.phone, F.email,
         { name: 'weekly_miles', label: 'Average weekly miles', type: 'select', half: true, options: ['Under 1,500', '1,500–2,500', '2,500–3,500', '3,500+', 'Not sure'] },

@@ -13,6 +13,7 @@ cta_label: Find box truck loads
 cta_title: Put your box truck to work
 cta_text: Tell us your truck size, lift gate and location. We find loads that fit.
 related: services-box-truck, blog-loads-with-new-mc-number, blog-how-much-do-truck-dispatchers-charge
+updated: 2026-12-26
 ---
 A box truck is one of the most popular ways into trucking, partly because many can be driven without a commercial driver's license. "No CDL" does not mean "no rules," though. Here is what our sales team walks new box truck owners through before their first load.
 
@@ -38,6 +39,8 @@ Rules have details and exceptions, so confirm your situation on the FMCSA websit
 - **Final mile and retail delivery**, often needing a lift gate
 - **Regional dedicated routes** between warehouses and stores
 - **Local shippers** who need a smaller truck than a 53-foot trailer
+
+These loads are spread across many small brokers and networks. Our [box truck dispatch](services-box-truck.html) service searches them for you and checks lift gate, dock and weight details before you commit.
 
 ## Equipment that pays for itself
 

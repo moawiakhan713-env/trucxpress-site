@@ -3,6 +3,7 @@ slug: text-messaging-terms
 title: Call & Text Terms
 seo_title: Call and Text Message Terms | TrucXpress
 description: How TrucXpress contacts you by phone and text message, what to expect, and how to stop messages at any time.
+updated: 2026-12-26
 ---
 These terms explain how TrucXpress LLC contacts you by phone call and text message, including WhatsApp.
 
@@ -39,4 +40,4 @@ Mobile carriers are not liable for delayed or undelivered messages.
 
 ## Contact
 
-TrucXpress LLC, 4539 N 22nd St, Ste R, Phoenix, AZ 85016. Email: info@trucxpress.com.
+TrucXpress LLC, registered address: 4539 N 22nd St, Ste R, Phoenix, AZ 85016. Email: info@trucxpress.com.

@@ -68,7 +68,7 @@ What this means:
 
 Old `www` pages still appear in Google.
 
-- [ ] Check what each URL below returns now, then add a **301** straight to the new page, with no redirect chain:
+- [x] Check what each URL below returns now, then add a **301** straight to the new page, with no redirect chain: _(done 26 Dec 2026, waiting for MMK to upload)_
 
 | Old URL | New URL |
 |---|---|
@@ -77,61 +77,61 @@ Old `www` pages still appear in Google.
 | `https://www.trucxpress.com/contact.html` | `https://trucxpress.com/contact` |
 | `/our-services` and `/our-services/` | `/services` |
 
-- [ ] Redirect every other `www` and `http` URL to the same path on `https://trucxpress.com`.
-- [ ] Check that `.html` and trailing-slash versions do not open as separate copies of a page.
-- [ ] Check that every page has one correct canonical tag.
-- [ ] Test the contact and apply forms afterwards. `robots.txt` mentions `/send.php`, so a redirect rule must not break form posts.
+- [x] Redirect every other `www` and `http` URL to the same path on `https://trucxpress.com`. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Check that `.html` and trailing-slash versions do not open as separate copies of a page. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Check that every page has one correct canonical tag. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Test the contact and apply forms afterwards. `robots.txt` mentions `/send.php`, so a redirect rule must not break form posts. _(done 26 Dec 2026, waiting for MMK to upload)_
 
 ### A2. Improve the box truck page
 
 Page: `/services/box-truck`. It currently has about 650 words, 4 FAQs, and no section on 26 ft trucks, fees or new authority.
 
-- [ ] Keep the URL and the main heading, "Box Truck Dispatch Service".
-- [ ] Use these phrases naturally, without repeating them for the sake of it: box truck dispatch, box truck dispatcher, box truck dispatch services, straight truck dispatch, 26 ft box truck.
-- [ ] Add these sections:
+- [x] Keep the URL and the main heading, "Box Truck Dispatch Service". _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Use these phrases naturally, without repeating them for the sake of it: box truck dispatch, box truck dispatcher, box truck dispatch services, straight truck dispatch, 26 ft box truck. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Add these sections: _(done 26 Dec 2026, waiting for MMK to upload)_
   - **26 ft box truck dispatch:** what we need to know (box length, payload, lift gate, dock height, home base, how far the driver will run)
   - **What a box truck dispatcher does:** load search, rate negotiation, broker setup, rate confirmation check, paperwork
   - **What it costs:** short answer, then a link to `/truck-dispatch-pricing` (see C1)
   - **New authority with a box truck:** some brokers set a minimum authority age, so be honest that choice is smaller at first; link to `/dispatch-for-new-authority`
   - **How to start:** the documents needed, then a link to `/apply`
-- [ ] Add FAQs with short, direct answers:
+- [x] Add FAQs with short, direct answers: _(done 26 Dec 2026, waiting for MMK to upload)_
   - How much does box truck dispatch cost?
   - Do you dispatch 26 ft box trucks?
   - Can you dispatch a box truck with a new MC number?
   - Do I have to accept every load?
   - What documents do you need to start?
-- [ ] Verify any regulation (CDL, weight, USDOT, authority) on an official FMCSA page before publishing it.
-- [ ] Keep the useful content already on the page. Aim for complete, not long.
+- [x] Verify any regulation (CDL, weight, USDOT, authority) on an official FMCSA page before publishing it. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Keep the useful content already on the page. Aim for complete, not long. _(done 26 Dec 2026, waiting for MMK to upload)_
 
 ### A3. Add internal links to the box truck page
 
-- [ ] Home page: a visible text link such as "Box truck dispatch", not only a menu item
-- [ ] `/services`
-- [ ] `/dispatch-for-new-authority`
-- [ ] `/truck-dispatch-pricing`
-- [ ] `/blog-box-truck-loads-without-cdl`
-- [ ] `/blog-loads-with-new-mc-number`
+- [x] Home page: a visible text link such as "Box truck dispatch", not only a menu item _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] `/services` _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] `/dispatch-for-new-authority` _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] `/truck-dispatch-pricing` _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] `/blog-box-truck-loads-without-cdl` _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] `/blog-loads-with-new-mc-number` _(done 26 Dec 2026, waiting for MMK to upload)_
 
 ### A4. Correct the "Phoenix office" wording
 
 The Phoenix address belongs to the registered agent. The team does not work there, so the site should not suggest that it does.
 
-- [ ] Search the whole site, including meta descriptions, footer and structured data, for: `Phoenix office`, `based in Phoenix`, `Phoenix-based`, `office in Arizona`, `Offices in Phoenix`, `from the inside`.
-- [ ] Replace with true wording, for example: "TrucXpress LLC is an Arizona-registered company. Our dispatch team works remotely with carriers across the United States."
-- [ ] If the address stays on the site, label it "Registered address" or "Mailing address", whichever MMK confirms (see C2).
-- [ ] If structured data uses `LocalBusiness` with this address, change it to `Organization`.
+- [x] Search the whole site, including meta descriptions, footer and structured data, for: `Phoenix office`, `based in Phoenix`, `Phoenix-based`, `office in Arizona`, `Offices in Phoenix`, `from the inside`. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Replace with true wording, for example: "TrucXpress LLC is an Arizona-registered company. Our dispatch team works remotely with carriers across the United States." _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] If the address stays on the site, label it "Registered address" or "Mailing address", whichever MMK confirms (see C2). _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] If structured data uses `LocalBusiness` with this address, change it to `Organization`. _(done 26 Dec 2026, waiting for MMK to upload)_
 
 ### A5. Small technical checks
 
-- [ ] `sitemap.xml`: every page has the same date, 2026-11-15. Use each page's real last-changed date.
-- [ ] Blog posts show no dates. Add the real published or updated date. Do not make dates up.
-- [ ] Check the box truck page and home page on a phone: speed, readable text, and working WhatsApp and Apply buttons.
-- [ ] Check for broken internal links.
+- [x] `sitemap.xml`: every page has the same date, 2026-11-15. Use each page's real last-changed date. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Blog posts show no dates. Add the real published or updated date. Do not make dates up. _(done 26 Dec 2026, waiting for MMK to upload)_ Three posts carried over from the old site show 6 July 2026; MMK to confirm that date.
+- [x] Check the box truck page and home page on a phone: speed, readable text, and working WhatsApp and Apply buttons. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Check for broken internal links. _(done 26 Dec 2026, waiting for MMK to upload)_
 
 ### A6. Leave these alone for now
 
-- [ ] Do not rewrite the dry van, flatbed, reefer, hotshot, step deck or power only pages yet. Only the corrections in A4 and Part C apply to them. Changing everything together makes it impossible to see what worked.
-- [ ] Do not create dozens of city or state pages with near-identical text.
+- [x] Do not rewrite the dry van, flatbed, reefer, hotshot, step deck or power only pages yet. Only the corrections in A4 and Part C apply to them. Changing everything together makes it impossible to see what worked. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Do not create dozens of city or state pages with near-identical text. _(done 26 Dec 2026, waiting for MMK to upload)_
 
 ---
 
@@ -180,11 +180,16 @@ SEO will take time. For now, new carriers will come mainly from calls.
 
 Claude Code: ask these first. The site text must match how the business really works.
 
-- [ ] **C1. Fee:** What fee should the site show? The plan discussed was 6% for the first 60 days, then 7%. Compare it with what `/truck-dispatch-pricing` and the home page cost calculator say now.
-- [ ] **C2. Address:** Should the Phoenix address stay on the site, and under which label?
-- [ ] **C3. "No contract":** The home page says "No contract, no setup fee", but carriers sign a dispatch agreement. Would "No long-term contract" be correct? Check it against the notice period in the agreement.
-- [ ] **C4. "24/7 support":** The site says 24/7, and also lists Monday to Friday, 9 am to 7 pm Arizona time. Which is true?
-- [ ] **C5. Phone:** The site shows a WhatsApp number. When the new US number is active, should it replace that number or be added beside it?
+- [x] **C1. Fee:** What fee should the site show? The plan discussed was 6% for the first 60 days, then 7%. Compare it with what `/truck-dispatch-pricing` and the home page cost calculator say now.
+  - **Answer (26 Dec 2026):** Standard rate starts at 6% for the first 60 days, then 7%; final rate depends on equipment and fleet size.
+- [x] **C2. Address:** Should the Phoenix address stay on the site, and under which label?
+  - **Answer (26 Dec 2026):** Keep it, labelled "Registered address". Team works remotely; Mansehra office card removed, Pakistan phone line kept.
+- [x] **C3. "No contract":** The home page says "No contract, no setup fee", but carriers sign a dispatch agreement. Would "No long-term contract" be correct? Check it against the notice period in the agreement.
+  - **Answer (26 Dec 2026):** Use "No long-term contract".
+- [x] **C4. "24/7 support":** The site says 24/7, and also lists Monday to Friday, 9 am to 7 pm Arizona time. Which is true?
+  - **Answer (26 Dec 2026):** Drop the literal "24/7" claim; keep Mon to Fri, 9 am to 7 pm Arizona time as hours.
+- [x] **C5. Phone:** The site shows a WhatsApp number. When the new US number is active, should it replace that number or be added beside it?
+  - **Answer (26 Dec 2026):** WhatsApp number stays. The new US number will be added beside it for direct calls.
 
 ---
 

@@ -12,6 +12,7 @@ cta_label: Get my dispatch rate
 cta_title: Want a straight answer on price?
 cta_text: Tell us about your truck and we will send your exact rate in writing.
 related: truck-dispatch-pricing, blog-dispatch-percentage-vs-flat-fee, blog-commission-only-dispatching
+updated: 2026-12-26
 ---
 Most truck dispatchers charge a percentage of each load, usually between 5% and 10% of the load rate. Others charge a flat weekly fee per truck or a fixed fee per load. On our sales calls, price is the first question owner-operators ask, so here is the full picture.
 
@@ -48,7 +49,7 @@ Add every fee together and compare the total, not just the headline percentage.
 
 ## What TrucXpress charges
 
-We work on commission only: a percentage of the loads we book. No setup fee, no subscription and no long-term contract. Your exact percentage depends on your equipment and fleet size, and we send it in writing. See our [pricing page](truck-dispatch-pricing.html) for what is included.
+We work on commission only: a percentage of the loads we book. No setup fee, no subscription and no long-term contract. Our standard rate starts at 6% for your first 60 days, then 7%. The final rate depends on your equipment and fleet size, and we confirm it in writing before you start. See our [pricing page](truck-dispatch-pricing.html) for what is included.
 
 ## Example: what a percentage looks like in a real week
 

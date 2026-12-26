@@ -14,6 +14,7 @@ cta_label: Start my carrier setup
 cta_title: Your authority is active. Let's get the truck moving.
 cta_text: Tell us where you stand and we will build your broker list and book your first loads.
 related: blog-loads-with-new-mc-number, blog-carrier-setup-packet, truck-dispatch-pricing
+updated: 2026-12-26
 ---
 The first 90 days with a new authority are the hardest stretch in trucking. Many brokers will not load a carrier until the MC is a few months old, insurance costs are at their highest, and every empty day still has a truck payment attached. TrucXpress dispatches for new authorities on purpose. We know which brokers will work with you now, and we keep your truck loaded while your history builds.
 
@@ -43,7 +44,7 @@ New carriers also run into:
 - Voided check or a factoring Notice of Assignment for payment
 - Your equipment type, home base and the lanes you want to run
 
-Not active yet? Start anyway. We will tell you what is missing and what brokers in your equipment type usually require.
+Not active yet? Start anyway. We will tell you what is missing and what brokers in your equipment type usually require. Running a straight truck? See [box truck dispatch](services-box-truck.html) for what changes with a new MC on a box truck.
 
 > Commission only means we earn a percentage of the loads we book for you. If your truck does not move, you do not pay us.
 

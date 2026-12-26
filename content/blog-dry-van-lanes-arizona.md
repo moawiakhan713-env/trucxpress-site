@@ -3,7 +3,7 @@ slug: blog-dry-van-lanes-arizona
 order: 7
 title: Running Dry Van Out of Arizona: Lanes and Reload Strategy
 seo_title: Dry Van Lanes Out of Arizona: Reload Strategy | TrucXpress
-description: How Phoenix dispatchers plan dry van lanes out of Arizona: why outbound rates run low, how to plan reloads, triangle routes and when to reposition.
+description: How dispatchers plan dry van lanes out of Arizona: why outbound rates run low, how to plan reloads, triangle routes and when to reposition.
 category: Equipment
 author: dispatcher
 date: 2026-11-07
@@ -12,8 +12,9 @@ cta_label: Plan my Arizona reload
 cta_title: Delivering into Phoenix?
 cta_text: Tell us your delivery and ready time. We plan the outbound load before you are empty.
 related: truck-dispatch-arizona, services-dry-van, blog-reduce-deadhead-miles
+updated: 2026-12-26
 ---
-Our office is in Phoenix, so we see the same pattern every week: dry vans deliver into Arizona at a good rate, then sit at a truck stop wondering why everything going out pays so little. Here is how we plan around it.
+We dispatch carriers in and out of Arizona, and we see the same pattern every week: dry vans deliver into Arizona at a good rate, then sit at a truck stop wondering why everything going out pays so little. Here is how we plan around it.
 
 ## Why outbound Arizona pays less
 
@@ -54,7 +55,7 @@ Midweek usually has more outbound options than Friday afternoons and weekends, w
 No. Inbound Phoenix loads often pay well. Just plan the way out before you commit.
 
 ### Do you dispatch carriers based outside Arizona?
-Yes. We dispatch across the United States, and we use our local knowledge whenever a carrier's route touches Arizona.
+Yes. We dispatch across the United States, and we plan around Arizona's lane patterns whenever a carrier's route touches the state.
 
 ### Does summer heat affect dry van loads?
 It mostly affects the truck and driver: tires, cooling systems and hours spent at docks in the heat. Some shippers move temperature-sensitive goods into reefers in summer, which can shift dry van volume.

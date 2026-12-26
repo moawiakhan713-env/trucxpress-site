@@ -4,18 +4,19 @@ group: service
 short: Truck Dispatch Arizona
 order: 3
 title: Truck Dispatch Services in Arizona
-seo_title: Truck Dispatch Services in Arizona | TrucXpress Phoenix
-description: Phoenix-based truck dispatch for Arizona owner-operators and fleets. Loads out of Phoenix and Tucson, reloads planned before you deliver, commission only.
-eyebrow: Phoenix, Arizona
+seo_title: Truck Dispatch Services in Arizona | TrucXpress
+description: Truck dispatch for Arizona owner-operators and small fleets. Loads out of Phoenix and Tucson, reloads planned before you deliver, commission only.
+eyebrow: Arizona dispatch
 service_type: Truck dispatching in Arizona
-highlights: Phoenix office | Outbound and reload planning | Commission only
+highlights: Arizona-registered company | Outbound and reload planning | Commission only
 popup: hire
 cta_label: Hire an Arizona dispatcher
 cta_title: Running out of Arizona?
 cta_text: Tell us your home base and lanes and we will plan loads that bring you back with money in the truck.
 related: blog-dry-van-lanes-arizona, services-reefer, services-dry-van
+updated: 2026-12-26
 ---
-TrucXpress is based in Phoenix, at 4539 N 22nd St. We dispatch carriers across the United States, and we know the Arizona market from the inside: where the outbound freight is, which lanes pay to come home, and when the produce season changes everything.
+TrucXpress LLC is an Arizona-registered company. Our dispatch team works remotely with carriers across the United States, and we plan around how the Arizona market works: where the outbound freight is, which lanes pay to come home, and when the produce season changes everything.
 
 ## The Arizona freight market in plain terms
 
@@ -54,7 +55,7 @@ We factor these into timing, so a delivery appointment does not collide with a s
 ## Frequently asked questions
 
 ### Do you only dispatch trucks based in Arizona?
-No. We dispatch carriers across the country. Arizona-based carriers benefit from our local knowledge of Phoenix and Tucson freight.
+No. We dispatch carriers across the country. For Arizona-based carriers we plan around Phoenix and Tucson freight patterns.
 
 ### Is it hard to find loads out of Phoenix?
 It can be. More freight comes into Phoenix than leaves, so outbound rates are often lower. Planning the outbound load early, and sometimes repositioning a short distance, is how we keep the round trip profitable.

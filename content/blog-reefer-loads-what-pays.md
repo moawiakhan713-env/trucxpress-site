@@ -13,6 +13,7 @@ cta_label: Find reefer loads
 cta_title: Run cold, run profitable
 cta_text: We read every reefer load's fine print before you accept it.
 related: services-reefer, blog-detention-pay, truck-dispatch-arizona
+updated: 2026-12-26
 ---
 Reefer loads often pay more than dry van, but the rate on the board is only half the story. On our desk we judge reefer loads by the rate minus the time and risk they carry. Here is what we look for.
 
@@ -42,7 +43,7 @@ Temperature claims are the biggest risk in reefer freight. Protect yourself ever
 
 ## Seasons that move reefer rates
 
-Produce moves north with the seasons. Winter volume concentrates in the Southwest, Florida and Texas, including the Nogales and Yuma areas near our Phoenix office. Spring brings Southeast and California volume, and summer pushes north and toward the Northwest. Holiday food demand lifts frozen and chilled volume in the fall.
+Produce moves north with the seasons. Winter volume concentrates in the Southwest, Florida and Texas, including the Nogales and Yuma areas in Arizona. Spring brings Southeast and California volume, and summer pushes north and toward the Northwest. Holiday food demand lifts frozen and chilled volume in the fall.
 
 ## Building a reefer week that pays
 

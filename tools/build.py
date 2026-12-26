@@ -55,7 +55,11 @@ TODAY = date.today().isoformat()
 # ---------------------------------------------------------------- site settings
 # Fill these in as the real details arrive, then run this script. Nothing
 # here is shown until it has a real value: no invented numbers on the site.
-RATE = None            # e.g. '7%'. The dispatch fee shown in the home hero and the fee calculator.
+# Standard dispatch fee (confirmed by MMK, 26 Dec 2026): starts at RATE_START for the
+# first INTRO_DAYS days, then RATE. The final rate depends on equipment and fleet size.
+RATE_START = '6%'
+INTRO_DAYS = 60
+RATE = '7%'            # shown in the home hero and pricing section; the calculator starts at RATE_START
 REVIEWS = []           # e.g. [('Carrier name, city', 'What they said', 5)]. Shows the home reviews section.
 GOOGLE_REVIEWS_URL = ''  # link to the Google Business Profile reviews
 WHATSAPP = ('+1 (313) 459-3803', 'https://wa.me/13134593803')
@@ -235,7 +239,8 @@ FOOTER_TAIL = '''        <div>
           <div class="footer-links">
             <a href="https://wa.me/13134593803" target="_blank" rel="noopener">WhatsApp +1 (313) 459-3803</a>
             <a href="mailto:info@trucxpress.com">info@trucxpress.com</a>
-            <a href="contact.html">4539 N 22nd St, Ste R, Phoenix, AZ 85016</a>
+            <span>Registered address: 4539 N 22nd St, Ste R, Phoenix, AZ 85016</span>
+            <span>Remote dispatch team serving carriers across the US</span>
             <span>Mon – Fri · 9 am – 7 pm (Arizona time)</span>
           </div>
         </div>'''
@@ -297,7 +302,7 @@ def footer_block(landings):
             <img class="logo-truck" src="assets/img/logo-truck.svg" alt="">
             <span class="logo-script">TrucXpress</span>
           </a>
-          <p>Commission-only truck dispatch for owner-operators and small fleets. You approve every load.</p>
+          <p>Commission-only truck dispatch for owner-operators and small fleets. TrucXpress LLC is an Arizona-registered company; our dispatch team works remotely with carriers across the United States.</p>
           {socials_html()}
         </div>
         <div>
@@ -381,10 +386,22 @@ def head(title, desc, url, og_type, schemas):
 
 
 def popup_attrs(p):
+    if p.get('cta_href'):          # the call-to-action is a plain link (e.g. to /apply), no popup
+        return ''
     a = f' data-popup="{p.get("popup", "hire")}"'
     if p.get('equipment'):
         a += f' data-equipment="{html.escape(p["equipment"])}"'
     return a
+
+
+def post_date_html(p, short=False):
+    """Published date, plus the updated date when the post was changed later."""
+    pub = f'<time datetime="{p["date"]}">{nice_date(p["date"])}</time>'
+    upd = p.get('updated')
+    if upd and upd != p['date']:
+        u = f'<time datetime="{upd}">{nice_date(upd)}</time>'
+        return f'<span>Updated {u}</span>' if short else f'<span>Published {pub}</span><span>Updated {u}</span>'
+    return f'<span>{pub}</span>' if short else f'<span>Published {pub}</span>'
 
 
 def nice_date(iso):
@@ -466,7 +483,7 @@ def build_page(p, by_slug, landings):
 
     if is_post:
         a = AUTHORS[p['author']]
-        top = f'''        <div class="post-meta"><span class="tag">{html.escape(p["category"])}</span><span>{minutes} min read</span><span>{nice_date(p["date"])}</span></div>
+        top = f'''        <div class="post-meta"><span class="tag">{html.escape(p["category"])}</span><span>{minutes} min read</span>{post_date_html(p)}</div>
         <h1>{inline(p["title"])}</h1>
         <p class="lede">{lede}</p>
         <div class="byline">
@@ -484,7 +501,7 @@ def build_page(p, by_slug, landings):
         <p class="lede">{lede}</p>
         {f'<div class="hl-chips">{chips}</div>' if chips else ''}
         <div class="article-ctas">
-          <a href="contact.html" class="btn btn-primary"{pop}>{html.escape(cta_label)} {ARROW}</a>
+          <a href="{p.get('cta_href', 'contact.html')}" class="btn btn-primary"{pop}>{html.escape(cta_label)} {ARROW}</a>
           <a href="https://wa.me/13134593803" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp +1 (313) 459-3803</a>
         </div>'''
         bottom_author = ''
@@ -504,7 +521,7 @@ def build_page(p, by_slug, landings):
         <div class="cta-banner reveal article-cta-banner">
           <h2>{inline(p.get("cta_title", "Ready to keep your truck loaded?"))}</h2>
           <p>{inline(p.get("cta_text", "Commission-only dispatching. No upfront fees, no forced loads."))}</p>
-          <a href="contact.html" class="btn btn-primary"{pop}>{html.escape(cta_label)} {ARROW}</a>
+          <a href="{p.get('cta_href', 'contact.html')}" class="btn btn-primary"{pop}>{html.escape(cta_label)} {ARROW}</a>
           <div class="road-line"></div>
         </div>
       </article>
@@ -527,7 +544,7 @@ EQUIPMENT = ['Dry Van', 'Reefer', 'Flatbed', 'Step Deck', 'Power Only', 'Box Tru
 def build_apply(landings):
     """The carrier application: one page, three short parts, sent by send.php."""
     title = 'Apply for Truck Dispatch | TrucXpress'
-    desc = 'Apply for TrucXpress dispatch in about two minutes. Tell us about your truck and lanes and a dispatcher will contact you. No setup fee, no contract.'
+    desc = 'Apply for TrucXpress dispatch in about two minutes. Tell us about your truck and lanes and a dispatcher will contact you. No setup fee, no long-term contract.'
     checks = ''.join(f'<label><input type="checkbox" name="equipment[]" value="{e}"><span>{e}</span></label>' for e in EQUIPMENT)
     page = head(title, desc, f'{SITE}/apply.html', 'website', [])
     page += nav('') + f'''
@@ -639,12 +656,12 @@ def refresh_home():
         nonlocal s
         s = re.sub(rf'<!-- {name} -->.*?<!-- /{name} -->', lambda m: f'<!-- {name} -->{text}<!-- /{name} -->', s, flags=re.S)
     if RATE:
-        slot('RATE-LINE', f'{RATE} of the loads we book.')
-        slot('RATE-PARA', f'We charge {RATE} of the loads we book for you. Nothing else: the rate is in your dispatch agreement before you start.')
+        slot('RATE-LINE', f'Rates start at {RATE_START} of the loads we book for your first {INTRO_DAYS} days, then {RATE}.')
+        slot('RATE-PARA', f'Our standard rate starts at {RATE_START} for your first {INTRO_DAYS} days, then {RATE}. The final rate depends on your equipment and fleet size, and we confirm it in writing before you start.')
     else:
         slot('RATE-LINE', 'Commission only: a percentage of the loads we book.')
         slot('RATE-PARA', 'Your exact percentage depends on your equipment and fleet size, and we give it to you in writing before you start.')
-    s = re.sub(r'id="fee-calc" data-rate="[^"]*"', f'id="fee-calc" data-rate="{(RATE or "").rstrip("%")}"', s)
+    s = re.sub(r'id="fee-calc" data-rate="[^"]*"', f'id="fee-calc" data-rate="{(RATE_START or "").rstrip("%")}"', s)
     reviews = ''
     if REVIEWS:
         cards = ''.join(
@@ -701,7 +718,7 @@ def blog_listing(posts):
             <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{icon}</svg>
           </a>
           <div class="post-body">
-            <div class="post-meta"><span class="tag">{html.escape(p["category"])}</span><span>{max(3, math.ceil(words / 220))} min read</span></div>
+            <div class="post-meta"><span class="tag">{html.escape(p["category"])}</span><span>{max(3, math.ceil(words / 220))} min read</span>{post_date_html(p, short=True)}</div>
             <h3><a href="{p["file"]}">{inline(p["title"])}</a></h3>
             <p>{inline(p["description"])}</p>
             <span class="post-author">By {html.escape(a["name"])}</span>
@@ -771,13 +788,36 @@ def refresh_guides(landings):
         f.write_text(s, encoding='utf-8')
 
 
-def refresh_sitemap():
+# Last real content change of the hand-written and built-in pages (not template
+# or styling changes). Update the date when you change a page's text.
+HAND_UPDATED = {
+    'index.html': '2026-12-26', 'services.html': '2026-12-26', 'about-us.html': '2026-12-26',
+    'contact.html': '2026-12-26', 'blog.html': '2026-12-26', 'apply.html': '2026-12-26',
+}
+
+
+def git_date(path):
+    """Date of the last commit that touched a file, or '' when git is not available."""
+    import subprocess
+    try:
+        out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', str(path)], cwd=ROOT,
+                             capture_output=True, text=True, timeout=10).stdout.strip()
+        return out
+    except Exception:
+        return ''
+
+
+def refresh_sitemap(pages=()):
     prio = {'index.html': '1.0', 'services.html': '0.9', 'apply.html': '0.9', 'how-it-works.html': '0.8', 'privacy-policy.html': '0.3', 'terms.html': '0.3', 'text-messaging-terms.html': '0.3', 'accessibility.html': '0.3', 'blog.html': '0.7', 'about-us.html': '0.6', 'contact.html': '0.6'}
+    lastmod = dict(HAND_UPDATED)
+    for p in pages:
+        md = CONTENT / f"{p['slug']}.md"
+        lastmod[p['file']] = p.get('updated') or (p['date'] if p['type'] == 'post' else '') or git_date(md) or TODAY
     rows = []
     for f in sorted(ROOT.glob('*.html')):
         loc = SITE + '/' if f.name == 'index.html' else f'{SITE}/{f.name}'
         p = prio.get(f.name, '0.8' if not f.name.startswith('blog-') else '0.6')
-        rows.append(f'  <url><loc>{loc}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>')
+        rows.append(f'  <url><loc>{loc}</loc><lastmod>{lastmod.get(f.name, TODAY)}</lastmod><priority>{p}</priority></url>')
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + '\n'.join(rows) + '\n</urlset>\n', encoding='utf-8')
@@ -827,7 +867,7 @@ def main():
     refresh_chrome(landings)
     refresh_footers(landings)
     refresh_socials_and_schema()
-    n = refresh_sitemap()
+    n = refresh_sitemap(pages)
     clean_urls()
     print(f'built {len(pages)} pages ({len(landings)} landing, {len(posts)} posts), {total} words; sitemap {n} URLs')
 

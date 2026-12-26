@@ -3,6 +3,7 @@ slug: accessibility
 title: Accessibility Statement
 seo_title: Accessibility Statement | TrucXpress
 description: TrucXpress is working to make trucxpress.com usable for everyone. How to report a problem and get help another way.
+updated: 2026-12-26
 ---
 TrucXpress wants everyone to be able to use trucxpress.com, including people who use screen readers, keyboard navigation, voice control or larger text.
 
@@ -29,6 +30,6 @@ If something on the site does not work for you, please tell us. Include the page
 
 - Email: info@trucxpress.com
 - WhatsApp: +1 (313) 459-3803
-- Mail: TrucXpress LLC, 4539 N 22nd St, Ste R, Phoenix, AZ 85016
+- Mail: TrucXpress LLC, 4539 N 22nd St, Ste R, Phoenix, AZ 85016 (registered address)
 
 We aim to reply within five business days.

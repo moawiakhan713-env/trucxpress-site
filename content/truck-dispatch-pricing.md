@@ -11,11 +11,12 @@ service_type: Truck dispatch pricing
 highlights: Commission only | No setup fee | No monthly subscription
 popup: quote
 cta_label: Get my dispatch rate
-cta_title: Want your exact percentage?
+cta_title: Want your rate in writing?
 cta_text: Share your equipment, fleet size and lanes and we will send a written quote.
 related: blog-how-much-do-truck-dispatchers-charge, blog-dispatch-percentage-vs-flat-fee, dispatch-for-new-authority
+updated: 2026-12-26
 ---
-TrucXpress charges a commission: a percentage of the line-haul rate on each load we book for you. No setup fee, no monthly subscription, no charge for weeks your truck sits. Your exact percentage depends on your equipment and fleet size, and we put it in writing before you sign anything.
+TrucXpress charges a commission: a percentage of the line-haul rate on each load we book for you. No setup fee, no monthly subscription, no charge for weeks your truck sits. Our standard rate starts at 6% for your first 60 days, then 7%. The final rate depends on your equipment and fleet size, and we put it in writing before you sign anything.
 
 ## How truck dispatchers charge
 
@@ -40,7 +41,9 @@ A flat fee gets paid whether your week was good or bad. A commission only pays w
 - Route and reload planning to cut deadhead
 - Check calls, ETA updates and broker communication
 - Paperwork support for invoicing and factoring
-- 24/7 support when plans change on the road
+- Support when plans change on the road
+
+The same pricing applies to every equipment type we dispatch, including [box truck dispatch](services-box-truck.html) for 16 to 26 ft straight trucks, with the final rate set by your equipment and fleet size.
 
 ## Questions to ask any dispatcher before you sign
 
@@ -55,7 +58,7 @@ A flat fee gets paid whether your week was good or bad. A commission only pays w
 ## Frequently asked questions
 
 ### What percentage does TrucXpress charge?
-It depends on your equipment type and how many trucks you run. Request a quote and we will send your exact percentage in writing. There are no setup or subscription fees on top of it.
+Our standard rate starts at 6% for your first 60 days, then 7%. It can change with your equipment type and how many trucks you run, and we confirm your rate in writing. There are no setup or subscription fees on top of it.
 
 ### Do I pay if my truck has a slow week?
 No. Commission is only charged on loads we book for you. If we do not book, you do not pay.
