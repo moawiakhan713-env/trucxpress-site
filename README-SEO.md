@@ -142,7 +142,7 @@ Claude Code: explain each of these to MMK in detail, one at a time, in Roman Urd
 ### B1. Search Console, after Part A is live
 
 - [x] Submit `https://trucxpress.com/sitemap.xml` under **Sitemaps**, if it is not there already. _(26 Dec 2026: resubmitted, read the same day, Success, 36 pages)_
-- [ ] Use **URL Inspection**, then **Request indexing**, for:
+- [x] Use **URL Inspection**, then **Request indexing**, for: _(26 Dec 2026: requested for all three)_
   - `https://trucxpress.com/services/box-truck`
   - `https://trucxpress.com/`
   - `https://trucxpress.com/truck-dispatch-arizona`
