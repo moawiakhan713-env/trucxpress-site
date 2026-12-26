@@ -146,7 +146,7 @@ Claude Code: explain each of these to MMK in detail, one at a time, in Roman Urd
   - `https://trucxpress.com/services/box-truck`
   - `https://trucxpress.com/`
   - `https://trucxpress.com/truck-dispatch-arizona`
-- [ ] Open **Pages** under Indexing and give Claude Code a screenshot of the "Why pages aren't indexed" list.
+- [x] Open **Pages** under Indexing and give Claude Code a screenshot of the "Why pages aren't indexed" list. _(26 Dec 2026, data to 21 Dec, before Part A went live: 39 indexed, 18 not indexed. Page with redirect 7 (old www/http/index.html/our-services: correct). Not found 5: /faq/, /about-us/, www/about-us/ now 301; two old JS files (hero-cinematic.js, scene.js) are removed assets and harmless. Duplicate 3 and Crawled 2 are old www/.html blog URLs, now single-hop 301s. Discovered 1: /blog-factoring-questions, a real page not crawled yet: request indexing.)_
 
 ### B2. LinkedIn and Facebook
 
