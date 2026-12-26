@@ -141,6 +141,8 @@ Claude Code: explain each of these to MMK in detail, one at a time, in Roman Urd
 
 ### B1. Search Console, after Part A is live
 
+> **26 Dec 2026 correction:** the Part A zip was NOT uploaded yet. The sitemap resubmit and the three indexing requests below were done against the OLD live site. After the upload (planned together with the new Zoom call number), redo: resubmit the sitemap, and request indexing for `/services/box-truck`, `/` and `/truck-dispatch-arizona`. Validate Fix does not need repeating.
+
 - [x] Submit `https://trucxpress.com/sitemap.xml` under **Sitemaps**, if it is not there already. _(26 Dec 2026: resubmitted, read the same day, Success, 36 pages)_
 - [x] Use **URL Inspection**, then **Request indexing**, for: _(26 Dec 2026: requested for all three)_
   - `https://trucxpress.com/services/box-truck`
