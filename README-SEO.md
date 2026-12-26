@@ -163,6 +163,7 @@ The site already links to both profiles.
 
 - [ ] List TrucXpress in a few genuine trucking directories that have a dispatch service category. One to check: truckingdirectoryusa.com, which has an Arizona dispatch page and a "Get Listed" option.
   - 26 Dec 2026: truckingdirectoryusa.com "Get Listed" goes straight to a US$149.99 "White Glove - Done for You" payment to Barrgo LLC, with no free or basic option and no renewal terms shown. Skipped. Listing text is ready (see chat) for a free directory later.
+  - 26 Dec 2026: B3 paused by MMK. Revisit when a genuine free trucking directory with a dispatch category is found.
 - [ ] Do not buy links or bulk "500 backlinks" packages.
 - [ ] Before paying for any listing, ask what it costs and whether it renews.
 
@@ -173,7 +174,7 @@ The site already links to both profiles.
 
 ### B5. Do not create a Google Business Profile
 
-- [ ] Nothing to do. Google requires in-person contact with customers and does not accept a virtual office that is not staffed. Rules: https://support.google.com/business/answer/3038177
+- [x] Nothing to do. Google requires in-person contact with customers and does not accept a virtual office that is not staffed. Rules: https://support.google.com/business/answer/3038177
 
 ### B6. Keep calling carriers
 
