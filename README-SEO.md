@@ -155,6 +155,8 @@ Claude Code: explain each of these to MMK in detail, one at a time, in Roman Urd
 The site already links to both profiles.
 
 - [ ] Check that each one has the logo, the same company name, a short description, the info@trucxpress.com email and a link to the website.
+  - [x] LinkedIn _(26 Dec 2026: industry Medical Practices -> Truck Transportation, overview written, tagline, banner with "No long-term contract", founded 2025, street address removed, expired 928 number removed; new Zoom call number to be added when active; old medical billing posts cleaned up)_
+  - [ ] Facebook
 - [ ] Use the same wording as the website. Do not write "Phoenix office".
 
 ### B3. Directory listings
