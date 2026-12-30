@@ -145,7 +145,7 @@ Claude Code: explain each of these to MMK in detail, one at a time, in Roman Urd
 >
 > **30 Dec 2026:** still NOT uploaded (an earlier "Upload done" and "Both done" were sent by mistake). The final zip with the new US calling line is ready; upload first, then redo the sitemap resubmit and the three indexing requests.
 >
-> **31 Dec 2026 (PKT):** uploaded. MMK confirmed the live home page shows "Call (480) 520-2355" and the 6%/7% rate line. Part D baseline comparison starts from this date. Sitemap resubmitted after the upload (31 Dec 2026).
+> **31 Dec 2026 (PKT):** uploaded. MMK confirmed the live home page shows "Call (480) 520-2355" and the 6%/7% rate line. Part D baseline comparison starts from this date. Sitemap resubmitted after the upload (31 Dec 2026). Indexing requested again for `/services/box-truck`, `/` and `/truck-dispatch-arizona` (31 Dec 2026).
 
 - [x] Submit `https://trucxpress.com/sitemap.xml` under **Sitemaps**, if it is not there already. _(26 Dec 2026: resubmitted, read the same day, Success, 36 pages)_
 - [x] Use **URL Inspection**, then **Request indexing**, for: _(26 Dec 2026: requested for all three)_
