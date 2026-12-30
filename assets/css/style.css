@@ -1111,3 +1111,6 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; letter-spa
 .tx-consent a { text-decoration: underline; }
 @media (max-width: 720px) { .hero-content { padding-bottom: calc(clamp(16px, 3.6vh, 40px) + 54px); } }
 .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: #171105; }
+
+/* contact line with more than one link (Call + WhatsApp): one per line */
+.contact-line div > a { display: block; }

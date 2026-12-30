@@ -196,8 +196,8 @@
     const bar = document.createElement('nav');
     bar.className = 'action-bar';
     bar.setAttribute('aria-label', 'Quick contact');
-    bar.innerHTML = '<a href="https://wa.me/13134593803" target="_blank" rel="noopener">WhatsApp</a>'
-      + '<a href="mailto:info@trucxpress.com">Email</a><a class="go" href="/apply">Apply</a>';
+    bar.innerHTML = '<a href="tel:+14805202355">Call</a>'
+      + '<a href="https://wa.me/13134593803" target="_blank" rel="noopener">WhatsApp</a><a class="go" href="/apply">Apply</a>';
     document.body.appendChild(bar);
   }
 

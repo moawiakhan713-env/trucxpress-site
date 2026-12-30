@@ -49,7 +49,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / 'content'
 SITE = 'https://trucxpress.com'
 OG = SITE + '/assets/img/og-image.jpg'
-V = '16'  # asset cache-busting version
+V = '17'  # asset cache-busting version
 TODAY = date.today().isoformat()
 
 # ---------------------------------------------------------------- site settings
@@ -63,6 +63,7 @@ RATE = '7%'            # shown in the home hero and pricing section; the calcula
 REVIEWS = []           # e.g. [('Carrier name, city', 'What they said', 5)]. Shows the home reviews section.
 GOOGLE_REVIEWS_URL = ''  # link to the Google Business Profile reviews
 WHATSAPP = ('+1 (313) 459-3803', 'https://wa.me/13134593803')
+PHONE = ('(480) 520-2355', 'tel:+14805202355')     # US calling line (added 30 Dec 2026)
 
 FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/moawia-khan713'
 
@@ -207,7 +208,7 @@ def nav(active):
 {links}
         <a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a>
       </nav>
-      <a href="{WHATSAPP[1]}" class="nav-phone" target="_blank" rel="noopener">WhatsApp {WHATSAPP[0]}</a>
+      <a href="{PHONE[1]}" class="nav-phone">Call {PHONE[0]}</a>
       <a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a>
       <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     </div>
@@ -237,6 +238,7 @@ def footer_columns(landings):
 FOOTER_TAIL = '''        <div>
           <h4>Contact</h4>
           <div class="footer-links">
+            <a href="tel:+14805202355">Call (480) 520-2355</a>
             <a href="https://wa.me/13134593803" target="_blank" rel="noopener">WhatsApp +1 (313) 459-3803</a>
             <a href="mailto:info@trucxpress.com">info@trucxpress.com</a>
             <span>Registered address: 4539 N 22nd St, Ste R, Phoenix, AZ 85016</span>
@@ -502,7 +504,8 @@ def build_page(p, by_slug, landings):
         {f'<div class="hl-chips">{chips}</div>' if chips else ''}
         <div class="article-ctas">
           <a href="{p.get('cta_href', 'contact.html')}" class="btn btn-primary"{pop}>{html.escape(cta_label)} {ARROW}</a>
-          <a href="https://wa.me/13134593803" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp +1 (313) 459-3803</a>
+          <a href="tel:+14805202355" class="btn btn-ghost">Call (480) 520-2355</a>
+          <a href="https://wa.me/13134593803" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
         </div>'''
         bottom_author = ''
 
@@ -567,7 +570,7 @@ def build_apply(landings):
             <li><strong>You send your documents:</strong> operating authority, W-9 and certificate of insurance.</li>
             <li><strong>We set you up with brokers</strong> and start sending loads for your approval.</li>
           </ol>
-          <p>Prefer to talk first? <a href="{WHATSAPP[1]}" target="_blank" rel="noopener">WhatsApp {WHATSAPP[0]}</a> or email <a href="mailto:info@trucxpress.com">info@trucxpress.com</a>.</p>
+          <p>Prefer to talk first? Call <a href="{PHONE[1]}">{PHONE[0]}</a>, <a href="{WHATSAPP[1]}" target="_blank" rel="noopener">WhatsApp {WHATSAPP[0]}</a> or email <a href="mailto:info@trucxpress.com">info@trucxpress.com</a>.</p>
         </div>
       </div>
 
@@ -791,8 +794,8 @@ def refresh_guides(landings):
 # Last real content change of the hand-written and built-in pages (not template
 # or styling changes). Update the date when you change a page's text.
 HAND_UPDATED = {
-    'index.html': '2026-12-26', 'services.html': '2026-12-26', 'about-us.html': '2026-12-26',
-    'contact.html': '2026-12-26', 'blog.html': '2026-12-26', 'apply.html': '2026-12-26',
+    'index.html': '2026-12-30', 'services.html': '2026-12-26', 'about-us.html': '2026-12-26',
+    'contact.html': '2026-12-30', 'blog.html': '2026-12-26', 'apply.html': '2026-12-30',
 }
 
 

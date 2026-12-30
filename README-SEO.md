@@ -198,6 +198,7 @@ Claude Code: ask these first. The site text must match how the business really w
   - **Answer (26 Dec 2026):** Drop the literal "24/7" claim; keep Mon to Fri, 9 am to 7 pm Arizona time as hours.
 - [x] **C5. Phone:** The site shows a WhatsApp number. When the new US number is active, should it replace that number or be added beside it?
   - **Answer (26 Dec 2026):** WhatsApp number stays. The new US number will be added beside it for direct calls.
+  - **Done (30 Dec 2026):** US calling line (480) 520-2355 (Tonet) added beside WhatsApp: menu bar, home hero, contact page, apply page, popups, footer, phone action bar (Call / WhatsApp / Apply) and the schema telephone. Also replaced the last "24/7" hero chip with "6% Starting rate". Not live until the zip is uploaded.
 
 ---
 

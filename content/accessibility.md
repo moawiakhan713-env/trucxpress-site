@@ -29,6 +29,7 @@ We are working toward the Web Content Accessibility Guidelines (WCAG) 2.1, Level
 If something on the site does not work for you, please tell us. Include the page address and what happened, and we will fix it or get you the information another way.
 
 - Email: info@trucxpress.com
+- Phone: (480) 520-2355
 - WhatsApp: +1 (313) 459-3803
 - Mail: TrucXpress LLC, 4539 N 22nd St, Ste R, Phoenix, AZ 85016 (registered address)
 
