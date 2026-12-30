@@ -68,7 +68,7 @@ What this means:
 
 Old `www` pages still appear in Google.
 
-- [x] Check what each URL below returns now, then add a **301** straight to the new page, with no redirect chain: _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Check what each URL below returns now, then add a **301** straight to the new page, with no redirect chain: _(done 26 Dec 2026, live 30 Dec 2026)_
 
 | Old URL | New URL |
 |---|---|
@@ -77,61 +77,61 @@ Old `www` pages still appear in Google.
 | `https://www.trucxpress.com/contact.html` | `https://trucxpress.com/contact` |
 | `/our-services` and `/our-services/` | `/services` |
 
-- [x] Redirect every other `www` and `http` URL to the same path on `https://trucxpress.com`. _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] Check that `.html` and trailing-slash versions do not open as separate copies of a page. _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] Check that every page has one correct canonical tag. _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] Test the contact and apply forms afterwards. `robots.txt` mentions `/send.php`, so a redirect rule must not break form posts. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Redirect every other `www` and `http` URL to the same path on `https://trucxpress.com`. _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] Check that `.html` and trailing-slash versions do not open as separate copies of a page. _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] Check that every page has one correct canonical tag. _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] Test the contact and apply forms afterwards. `robots.txt` mentions `/send.php`, so a redirect rule must not break form posts. _(done 26 Dec 2026, live 30 Dec 2026)_
 
 ### A2. Improve the box truck page
 
 Page: `/services/box-truck`. It currently has about 650 words, 4 FAQs, and no section on 26 ft trucks, fees or new authority.
 
-- [x] Keep the URL and the main heading, "Box Truck Dispatch Service". _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] Use these phrases naturally, without repeating them for the sake of it: box truck dispatch, box truck dispatcher, box truck dispatch services, straight truck dispatch, 26 ft box truck. _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] Add these sections: _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Keep the URL and the main heading, "Box Truck Dispatch Service". _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] Use these phrases naturally, without repeating them for the sake of it: box truck dispatch, box truck dispatcher, box truck dispatch services, straight truck dispatch, 26 ft box truck. _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] Add these sections: _(done 26 Dec 2026, live 30 Dec 2026)_
   - **26 ft box truck dispatch:** what we need to know (box length, payload, lift gate, dock height, home base, how far the driver will run)
   - **What a box truck dispatcher does:** load search, rate negotiation, broker setup, rate confirmation check, paperwork
   - **What it costs:** short answer, then a link to `/truck-dispatch-pricing` (see C1)
   - **New authority with a box truck:** some brokers set a minimum authority age, so be honest that choice is smaller at first; link to `/dispatch-for-new-authority`
   - **How to start:** the documents needed, then a link to `/apply`
-- [x] Add FAQs with short, direct answers: _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Add FAQs with short, direct answers: _(done 26 Dec 2026, live 30 Dec 2026)_
   - How much does box truck dispatch cost?
   - Do you dispatch 26 ft box trucks?
   - Can you dispatch a box truck with a new MC number?
   - Do I have to accept every load?
   - What documents do you need to start?
-- [x] Verify any regulation (CDL, weight, USDOT, authority) on an official FMCSA page before publishing it. _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] Keep the useful content already on the page. Aim for complete, not long. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Verify any regulation (CDL, weight, USDOT, authority) on an official FMCSA page before publishing it. _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] Keep the useful content already on the page. Aim for complete, not long. _(done 26 Dec 2026, live 30 Dec 2026)_
 
 ### A3. Add internal links to the box truck page
 
-- [x] Home page: a visible text link such as "Box truck dispatch", not only a menu item _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] `/services` _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] `/dispatch-for-new-authority` _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] `/truck-dispatch-pricing` _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] `/blog-box-truck-loads-without-cdl` _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] `/blog-loads-with-new-mc-number` _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Home page: a visible text link such as "Box truck dispatch", not only a menu item _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] `/services` _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] `/dispatch-for-new-authority` _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] `/truck-dispatch-pricing` _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] `/blog-box-truck-loads-without-cdl` _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] `/blog-loads-with-new-mc-number` _(done 26 Dec 2026, live 30 Dec 2026)_
 
 ### A4. Correct the "Phoenix office" wording
 
 The Phoenix address belongs to the registered agent. The team does not work there, so the site should not suggest that it does.
 
-- [x] Search the whole site, including meta descriptions, footer and structured data, for: `Phoenix office`, `based in Phoenix`, `Phoenix-based`, `office in Arizona`, `Offices in Phoenix`, `from the inside`. _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] Replace with true wording, for example: "TrucXpress LLC is an Arizona-registered company. Our dispatch team works remotely with carriers across the United States." _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] If the address stays on the site, label it "Registered address" or "Mailing address", whichever MMK confirms (see C2). _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] If structured data uses `LocalBusiness` with this address, change it to `Organization`. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Search the whole site, including meta descriptions, footer and structured data, for: `Phoenix office`, `based in Phoenix`, `Phoenix-based`, `office in Arizona`, `Offices in Phoenix`, `from the inside`. _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] Replace with true wording, for example: "TrucXpress LLC is an Arizona-registered company. Our dispatch team works remotely with carriers across the United States." _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] If the address stays on the site, label it "Registered address" or "Mailing address", whichever MMK confirms (see C2). _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] If structured data uses `LocalBusiness` with this address, change it to `Organization`. _(done 26 Dec 2026, live 30 Dec 2026)_
 
 ### A5. Small technical checks
 
-- [x] `sitemap.xml`: every page has the same date, 2026-11-15. Use each page's real last-changed date. _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] Blog posts show no dates. Add the real published or updated date. Do not make dates up. _(done 26 Dec 2026, waiting for MMK to upload)_ Three posts carried over from the old site show 6 July 2026; MMK to confirm that date.
-- [x] Check the box truck page and home page on a phone: speed, readable text, and working WhatsApp and Apply buttons. _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] Check for broken internal links. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] `sitemap.xml`: every page has the same date, 2026-11-15. Use each page's real last-changed date. _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] Blog posts show no dates. Add the real published or updated date. Do not make dates up. _(done 26 Dec 2026, live 30 Dec 2026)_ Three posts carried over from the old site show 6 July 2026; MMK to confirm that date.
+- [x] Check the box truck page and home page on a phone: speed, readable text, and working WhatsApp and Apply buttons. _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] Check for broken internal links. _(done 26 Dec 2026, live 30 Dec 2026)_
 
 ### A6. Leave these alone for now
 
-- [x] Do not rewrite the dry van, flatbed, reefer, hotshot, step deck or power only pages yet. Only the corrections in A4 and Part C apply to them. Changing everything together makes it impossible to see what worked. _(done 26 Dec 2026, waiting for MMK to upload)_
-- [x] Do not create dozens of city or state pages with near-identical text. _(done 26 Dec 2026, waiting for MMK to upload)_
+- [x] Do not rewrite the dry van, flatbed, reefer, hotshot, step deck or power only pages yet. Only the corrections in A4 and Part C apply to them. Changing everything together makes it impossible to see what worked. _(done 26 Dec 2026, live 30 Dec 2026)_
+- [x] Do not create dozens of city or state pages with near-identical text. _(done 26 Dec 2026, live 30 Dec 2026)_
 
 ---
 
@@ -142,6 +142,8 @@ Claude Code: explain each of these to MMK in detail, one at a time, in Roman Urd
 ### B1. Search Console, after Part A is live
 
 > **26 Dec 2026 correction:** the Part A zip was NOT uploaded yet. The sitemap resubmit and the three indexing requests below were done against the OLD live site. After the upload (planned together with the new Zoom call number), redo: resubmit the sitemap, and request indexing for `/services/box-truck`, `/` and `/truck-dispatch-arizona`. Validate Fix does not need repeating.
+>
+> **30 Dec 2026:** Part A uploaded and live, with the new US calling line. Sitemap resubmitted the same day.
 
 - [x] Submit `https://trucxpress.com/sitemap.xml` under **Sitemaps**, if it is not there already. _(26 Dec 2026: resubmitted, read the same day, Success, 36 pages)_
 - [x] Use **URL Inspection**, then **Request indexing**, for: _(26 Dec 2026: requested for all three)_
